@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Простейший счетчик</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  /* Окно результата */
+  #result {
+    margin: 20px 0;
+    font-size: 4em;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: red; /* по умолчанию */
+    color: #fff;
+    width: 150px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Кнопки */
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(45deg, #f3c5f7, #7a87f5);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* сообщение о достижении экстремальных значений */
+  #message {
+    margin-top: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div id="result">0</div>
+  <div class="buttons">
+    <button id="minus">Минус</button>
+    <button id="plus">Плюс</button>
+  </div>
+  <div id="message"></div>
+</div>
+
+<script>
+  const resultEl = document.getElementById('result');
+  const minusBtn = document.getElementById('minus');
+  const plusBtn = document.getElementById('plus');
+  const messageEl = document.getElementById('message');
+
+  let count = 0;
+
+  // Функция обновления фона
+  function updateBackground() {
+    if (count > 0) {
+      resultEl.style.backgroundColor = 'yellow';
+    } else if (count < 0) {
+      resultEl.style.backgroundColor = 'green';
+    } else {
+      resultEl.style.backgroundColor = 'red';
+    }
+  }
+
+  // Обновление состояния кнопок
+  function updateButtons() {
+    plusBtn.disabled = (count >= 10);
+    minusBtn.disabled = (count <= -10);
+  }
+
+  // Проверка экстремальных значений
+  function checkExtreme() {
+    if (count >= 10 || count <= -10) {
+      messageEl.textContent = 'Вы достигли экстремального значения';
+    } else {
+      messageEl.textContent = '';
+    }
+  }
+
+  // Обработчик нажать на плюс
+  plusBtn.addEventListener('click', () => {
+    if (count < 10) {
+      count++;
+      resultEl.textContent = count;
+      updateBackground();
+      updateButtons();
+      checkExtreme();
+    }
+  });
+
+  // Обработчик нажать на минус
+  minusBtn.addEventListener('click', () => {
+    if (count > -10) {
+      count--;
+      resultEl.textContent = count;
+      updateBackground();
+      updateButtons();
+      checkExtreme();
+    }
+  });
+
+  // Инициализация
+  updateBackground();
+  updateButtons();
+</script>
+
+</body>
+</html>
